@@ -8,6 +8,7 @@ requires-python = ">=3.14"
 dependencies = [
     "django>=6.1,<6.2",
     "django-environ",
+    "factory-boy>=3.3.3",
     "psycopg[binary]",
 ]
 
@@ -53,3 +54,14 @@ known-first-party = ["config", "inscriptions"]
 [tool.ty.environment]
 python-version = "3.14"
 root = ["src", "."]
+
+# ty does not understand factory_boy factories (calling a factory returns a
+# model instance)
+[[tool.ty.overrides]]
+include = ["tests/**", "src/inscriptions/factories.py"]
+
+[tool.ty.overrides.rules]
+missing-attribute = "ignore"
+invalid-argument-type = "ignore"
+invalid-assignment = "ignore"
+incompatible-attribute-override = "ignore"
