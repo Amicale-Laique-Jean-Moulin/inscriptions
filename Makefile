@@ -30,9 +30,9 @@ makemigrations: ## create new database migrations
 	$(MANAGE) makemigrations
 .PHONY: makemigrations
 
-superuser: ## create the admin/admin superuser (development only)
+superuser: ## create the admin@example.com/admin superuser (development only)
 	-$(MANAGE) createsuperuser \
-		--noinput --username admin --email admin@example.com
+		--noinput --email admin@example.com
 .PHONY: superuser
 
 ## -- Quality
@@ -56,8 +56,8 @@ lint-ty: ## type check code with ty
 .PHONY: lint-ty
 
 lint-ruff-fix: ## fix linting issues and format code with ruff
-	$(UV) run ruff check --fix .
 	$(UV) run ruff format .
+	$(UV) run ruff check --fix .
 .PHONY: lint-ruff-fix
 
 ## -- Misc

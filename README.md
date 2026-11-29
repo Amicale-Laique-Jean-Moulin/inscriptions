@@ -7,7 +7,7 @@ Gestion des inscriptions aux activités (et événements) de l'association
 Requirements: [uv](https://docs.astral.sh/uv/) (Python 3.14 is installed by `uv` if needed).
 
 ```bash
-make bootstrap  # create .env (with a generated SECRET_KEY), install dependencies, migrate the database and create an admin/admin superuser
+make bootstrap  # create .env (with a generated SECRET_KEY), install dependencies, migrate the database and create an `admin@example.com` / `admin` superuser
 make run
 ```
 
